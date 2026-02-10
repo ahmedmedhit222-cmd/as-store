@@ -10,7 +10,7 @@ function StoreFront() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/products/all')
+    axios.get('https://as-store-production.up.railway.app')
       .then(res => {
         const activeProducts = res.data.filter(p => p.status === 'active');
         setProducts(activeProducts);
@@ -53,7 +53,7 @@ function StoreFront() {
     };
 
     try {
-      await axios.post('http://localhost:5000/api/orders/add', orderData);
+      await axios.post('https://as-store-production.up.railway.app', orderData);
       alert("✅ تم إرسال طلبك بنجاح! شكراً لثقتك بمتجر 𝐀𝐒_𝐬𝐭𝐨𝐫𝐞");
       setCartItems([]);
       setIsCartOpen(false);

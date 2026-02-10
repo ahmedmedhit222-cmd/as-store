@@ -7,7 +7,7 @@ function Login({ setToken }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', form);
+      const res = await axios.post('https://as-store-production.up.railway.app', form);
       localStorage.setItem('token', res.data.token);
       setToken(res.data.token);
     } catch (err) {

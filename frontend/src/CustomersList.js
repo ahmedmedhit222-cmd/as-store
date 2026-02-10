@@ -13,7 +13,7 @@ function CustomersList() {
 
   const fetchCustomers = () => {
     // جلب البيانات من السيرفر
-    axios.get('http://localhost:5000/api/customers/all')
+    axios.get('https://as-store-production.up.railway.app')
       .then(res => setCustomers(res.data))
       .catch(err => console.log("خطأ في جلب العملاء", err));
   };
@@ -21,7 +21,7 @@ function CustomersList() {
   const handleAddCustomer = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/customers/add', newCustomer);
+      await axios.post('https://as-store-production.up.railway.app', newCustomer);
       setShowForm(false); // إغلاق النموذج بعد الإضافة
       fetchCustomers();   // تحديث القائمة
       alert("✅ تم تسجيل العميل بنجاح");

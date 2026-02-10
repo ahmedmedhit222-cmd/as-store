@@ -6,7 +6,7 @@ function Dashboard() {
   const [stats, setStats] = useState({ totalProducts: 0, totalStockValue: 0, activeProducts: 0 });
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/products/stats')
+    axios.get('https://as-store-production.up.railway.app')
       .then(res => setStats(res.data))
       .catch(err => console.log(err));
   }, []);

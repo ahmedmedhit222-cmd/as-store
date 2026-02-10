@@ -10,7 +10,7 @@ function ProductList() {
   useEffect(() => { fetchProducts(); }, []);
 
   const fetchProducts = async () => {
-    const res = await axios.get('http://localhost:5000/api/products/all');
+    const res = await axios.get('https://as-store-production.up.railway.app');
     setProducts(res.data);
   };
 
@@ -18,7 +18,7 @@ function ProductList() {
   const handleDelete = async (id) => {
     if (window.confirm("هل أنت متأكد من حذف هذا المنتج نهائياً؟")) {
       try {
-        await axios.delete(`http://localhost:5000/api/products/${id}`);
+        await axios.delete('https://as-store-production.up.railway.app/api/products/${id}');
         fetchProducts(); // تحديث القائمة بعد الحذف
       } catch (err) {
         alert("فشل الحذف");

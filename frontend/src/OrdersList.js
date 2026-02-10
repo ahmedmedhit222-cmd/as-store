@@ -14,11 +14,11 @@ function OrdersList() {
   }, []);
 
   const fetchOrders = () => {
-    axios.get('http://localhost:5000/api/orders/all').then(res => setOrders(res.data));
+    axios.get('https://as-store-production.up.railway.app').then(res => setOrders(res.data));
   };
 
   const fetchProducts = () => {
-    axios.get('http://localhost:5000/api/products/all').then(res => setProducts(res.data));
+    axios.get('https://as-store-production.up.railway.app').then(res => setProducts(res.data));
   };
 
   // دالة طباعة الفاتورة

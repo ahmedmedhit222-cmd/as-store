@@ -13,7 +13,7 @@ function AddProduct() {
     e.preventDefault();
     try {
       // إرسال البيانات للسيرفر (تأكد أن السيرفر يعمل على بورت 5000)
-      await axios.post('http://localhost:5000/api/products/add', { 
+      await axios.post('https://as-store-production.up.railway.app', { 
         name, 
         price, 
         description, 
